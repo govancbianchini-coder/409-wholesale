@@ -130,7 +130,7 @@ export function SendPanel({ action, vehicleId, candidates, closed, approve, live
           <tbody>
             {shown.map((c) => (
               <tr key={c.id} style={{ opacity: c.reachable ? 1 : 0.5 }}>
-                <td>{sel.has(c.id) && <input type="hidden" name="contact" value={c.id} />}<input type="checkbox" checked={sel.has(c.id)} disabled={!c.reachable} onChange={() => toggle(c.id)} style={{ width: 18, height: 18, accentColor: "#121314" }} /></td>
+                <td>{sel.has(c.id) && <input type="hidden" name="contact" value={c.id} />}<input type="checkbox" checked={sel.has(c.id)} disabled={!c.reachable} onChange={() => toggle(c.id)} style={{ width: 18, height: 18, accentColor: "#ff5a1f" }} /></td>
                 <td><b>{c.dealership}</b><div className="xs muted">{c.first_name} {c.last_name}{c.brand ? ` · ${c.brand}` : ""}</div></td>
                 <td className="xs">{c.reasons.map((r) => <span key={r} className={`tag ${r.startsWith("✕") ? "bad" : r.startsWith("★") ? "accent" : ""}`}>{r}</span>)}</td>
                 <td className="num small">{c.bids} / {c.wins}</td>

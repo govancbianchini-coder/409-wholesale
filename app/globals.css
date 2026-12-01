@@ -1,29 +1,40 @@
+/* Overbid app theme — same palette and type as overbid.ca (welcome.css): navy, cream, orange. */
+@font-face { font-family: "Bebas Neue"; src: url("/fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 :root {
-  --bg: #0b0f17;
-  --surface: #121826;
-  --surface-2: #182033;
-  --ink: #f3efe6;
-  --ink-2: #b9b5ad;
-  --muted: #7f8798;
-  --line: #222b3b;
-  --line-2: #32405a;
-  --dark: #060910;
-  --accent: #ff5a1f;
-  --accent-soft: #3a1b0e;
+  /* brand (mirrors .lp on the landing page) */
+  --navy: #0b0f17; --navy-2: #121a26; --cream: #f4f0e8; --cream-2: #ebe6dc; --orange: #ff5a1f;
+  /* app roles */
+  --bg: var(--navy);
+  --surface: var(--navy-2);
+  --surface-2: #1a2433;
+  --ink: var(--cream);
+  --ink-2: #c6c1b8;
+  --muted: #8b93a1;
+  --line: rgba(244, 240, 232, 0.12);
+  --line-2: rgba(244, 240, 232, 0.24);
+  --dark: #070a10;
+  --accent: var(--orange);
+  --accent-soft: rgba(255, 90, 31, 0.16);
   --good: #3ddc84;
-  --good-soft: #0f2d1e;
+  --good-soft: rgba(61, 220, 132, 0.14);
   --warn: #f5b942;
-  --warn-soft: #332607;
+  --warn-soft: rgba(245, 185, 66, 0.14);
   --bad: #ff6b5e;
-  --bad-soft: #3a1512;
+  --bad-soft: rgba(255, 107, 94, 0.14);
   --radius: 10px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --font: "Instrument Sans", "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Bebas Neue", "Oswald", Impact, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
-h1 { font-size: 24px; font-weight: 700; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 34px; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1; }
 h2 { font-size: 16px; font-weight: 650; }
 h3 { font-size: 14px; font-weight: 650; }
 .num { font-variant-numeric: tabular-nums; }
@@ -70,7 +81,7 @@ h3 { font-size: 14px; font-weight: 650; }
 /* Stat tiles */
 .stat { padding: 16px 18px; }
 .stat .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
-.stat .v { font-size: 28px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat .v { font-family: var(--display); font-size: 34px; font-weight: 400; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; line-height: 1; }
 .stat .s { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 
 /* Tables */
@@ -250,7 +261,7 @@ textarea { min-height: 84px; resize: vertical; }
 .gtm-tabs { display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 18px; position: sticky; top: 60px; z-index: 5; }
 .gtm-tabs a { flex: 1; text-align: center; padding: 10px 8px; border-radius: 9px; text-decoration: none; font-weight: 650; font-size: 14px; color: var(--ink-2); }
 .gtm-tabs a.on { background: var(--accent); color: #fff; }
-.gtm-week { background: linear-gradient(135deg, #182033, #0f1522); border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 18px; }
+.gtm-week { background: linear-gradient(135deg, #1a2433, #0f1520); border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 18px; }
 .gtm-week .wk { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .gtm-week h2 { font-size: 20px; margin-top: 4px; }
 .gtm-week p { margin: 6px 0 0; color: var(--ink-2); font-size: 14px; }
@@ -290,7 +301,7 @@ textarea { min-height: 84px; resize: vertical; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .field input, .field textarea, .field select { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink); width: 100%; }
-.big { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.big { font-family: var(--display); font-size: 40px; font-weight: 400; letter-spacing: 0.01em; line-height: 1; }
 .target { font-size: 12px; color: var(--muted); }
 .lead-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 @media (max-width: 720px) { .page { padding: 16px 12px 90px; } .gtm-tabs { top: 56px; } }
